@@ -1,10 +1,16 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Chatbot } from "../chatbot";
 import "./ChatInput.css";
+import dayjs from "dayjs";
 
 export default function ChatInput({ chatMessages, setChatMessages }) {
   const [inputText, setInputText] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [time, setTime] = useState("");
+
+  useEffect(() => {
+    setTime(dayjs().format("h:mm A"));
+  }, [chatMessages]);
 
   function saveInputText({ target }) {
     setInputText(target.value);
@@ -20,6 +26,7 @@ export default function ChatInput({ chatMessages, setChatMessages }) {
         id: crypto.randomUUID(),
         message: inputText,
         sender: "user",
+        time: time,
       },
     ];
 
@@ -46,6 +53,7 @@ export default function ChatInput({ chatMessages, setChatMessages }) {
         id: crypto.randomUUID(),
         message: response,
         sender: "robot",
+        time: time,
       },
     ]);
     setIsLoading(false);

@@ -1,7 +1,7 @@
 import useAutoScroll from "../customHooks/useAutoScroll";
 import ChatMessage from "./ChatMessage";
 
-function ChatMessages({ chatMessages, setChatMessages }) {
+function ChatMessages({ chatMessages }) {
   const chatMsgRef = useAutoScroll(chatMessages);
 
   return (
@@ -12,6 +12,7 @@ function ChatMessages({ chatMessages, setChatMessages }) {
             key={chatMessage.id}
             message={chatMessage.message}
             sender={chatMessage.sender}
+            time={chatMessage.time}
           />
         );
       })}

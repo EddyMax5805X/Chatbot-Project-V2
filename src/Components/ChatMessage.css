@@ -1,0 +1,43 @@
+.loading-image {
+  height: 40px;
+  margin: -15px;
+}
+
+.chatMessage {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+  word-wrap: break-word;
+  .chatMessageText {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 15px 20px;
+    border-radius: 10px;
+    max-width: 300px;
+  }
+}
+.userMsg {
+  justify-self: right;
+  .chatMessageText {
+    background-color: rgb(102, 201, 153);
+  }
+  .timeSent {
+    align-self: flex-start;
+  }
+}
+.robotMsg {
+  justify-self: left;
+  .chatMessageText {
+    background-color: rgb(238, 238, 238);
+  }
+  .timeSent {
+    align-self: flex-end;
+  }
+}
+
+.timeSent {
+  color: rgb(85, 90, 87);
+  font-size: small;
+  font-weight: 600;
+}

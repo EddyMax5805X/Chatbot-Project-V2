@@ -1,9 +1,9 @@
 import RobotProfileImage from "../assets/robot.png";
 import UserProfileImage from "../assets/user.png";
 import LoadingSpinner from "../assets/loading-spinner.gif";
+import "./ChatMessage.css";
 
-function ChatMessage({ message, sender }) {
-  console.log(UserProfileImage);
+function ChatMessage({ message, sender, time }) {
   return (
     <div className={sender + "Msg chatMessage"}>
       {sender === "robot" && <img src={RobotProfileImage} alt="Robot Icon" />}
@@ -14,6 +14,7 @@ function ChatMessage({ message, sender }) {
         ) : (
           message
         )}
+        <span className="timeSent">{time}</span>
       </div>
 
       {sender === "user" && <img src={UserProfileImage} alt="User Icon" />}
