@@ -9,7 +9,9 @@ export default function ChatInput({ chatMessages, setChatMessages }) {
   const [time, setTime] = useState("");
 
   useEffect(() => {
-    setTime(dayjs().format("h:mm A"));
+    setInterval(() => {
+      setTime(dayjs().format("h:mm A"));
+    }, 1000);
   }, [chatMessages]);
 
   function saveInputText({ target }) {
@@ -79,11 +81,19 @@ export default function ChatInput({ chatMessages, setChatMessages }) {
         onKeyDown={({ key }) => handleKeyDown(key)}
       />
       <input
-        className="sendButton"
+        id="sendButton"
+        className="inputButton"
         type="button"
         value="Send"
         onClick={sendMsg}
         disabled={isLoading}
+      />
+      <input
+        id="clearLocalStorage"
+        className="inputButton"
+        type="button"
+        value="Clear LS"
+        onClick={() => setChatMessages([])}
       />
     </div>
   );

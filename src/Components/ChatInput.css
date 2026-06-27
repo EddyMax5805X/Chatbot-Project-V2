@@ -1,4 +1,3 @@
-
 .chatInputs {
   background-color: white;
   display: flex;
@@ -17,18 +16,33 @@
   flex-grow: 1;
 }
 
-input.sendButton {
-  background-color: rgb(25, 135, 84);
-  color: white;
+.inputButton {
+  font-weight: 600;
   padding: 12px 20px;
   border: none;
   border-radius: 10px;
   font-size: 12pt;
   cursor: pointer;
 }
-.sendButton:hover {
+
+#sendButton {
+  background-color: rgb(25, 135, 84);
+  color: white;
+}
+#sendButton:hover {
   background-color: rgb(14, 117, 69);
 }
-.sendButton:active {
+#sendButton:active {
   background-color: rgb(7, 97, 55);
+}
+
+#clearLocalStorage {
+  background-color: rgb(207, 207, 207);
+  color: black;
+}
+#clearLocalStorage:hover {
+  background-color: rgb(187, 187, 187);
+}
+#clearLocalStorage:active {
+  background-color: rgb(151, 151, 151);
 }
